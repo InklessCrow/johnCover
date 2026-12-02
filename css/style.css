@@ -1,0 +1,167 @@
+.rectangle {
+    width: 100%;
+    height: 237px;
+    background-color: rgb(255, 255, 255);
+    position: absolute;
+    left: 0px;
+    top: 270px;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.square{
+    width: 500px;
+    height: 700px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: rgb(255, 255, 255);
+    border: solid black 1.25px;
+    left: 300px;
+    top: 200px;
+}
+
+.P {
+    position: relative;
+
+}
+.r {
+    width: 270px;
+    height: 270px;
+    border-radius: 100%;
+    background: red; animation-delay: 0s, 0s;
+    position: absolute;
+    left: 350px;
+    bottom: 100px;
+    filter:blur(28px);
+    mix-blend-mode: multiply; 
+    animation: morph 6s ease-in-out infinite alternate, red-drift 12s ease-in-out infinite alternate; animation-delay: 0s,0s;
+    
+}
+.b{
+    width: 270px;
+    height: 270px;
+    border-radius: 100%;
+    background: blue; animation-delay: -2s, -3s;
+    position: absolute;
+    bottom: 40px;
+    left: 115px;
+    filter:blur(48px);
+    mix-blend-mode: multiply; 
+    animation: morph 6s ease-in-out infinite alternate, blue-drift 12s ease-in-out infinite alternate; animation-delay: -2s,-1.5s;
+}
+.y{
+    width: 270px;
+    height: 270px;
+    border-radius: 100%;
+    background: yellow; animation-delay: -4s, -6s;
+    position: absolute;
+    left: 250px;
+    filter:blur(48px);
+    mix-blend-mode: multiply; 
+    animation: morph 6s ease-in-out infinite alternate, yellow-drift 12s ease-in-out infinite alternate; animation-delay: -2s,-3s;
+}
+.g{
+    width: 270px;
+    height: 270px;
+    border-radius: 100%;
+    background: green; animation-delay: -1s, -9s;
+    position: absolute;
+    bottom: 150px;
+    filter:blur(48px);
+    mix-blend-mode: multiply; 
+    animation: morph 6s ease-in-out infinite alternate, green-drift 12s ease-in-out infinite alternate; animation-delay: -1s,-9s;
+}
+
+@keyframes morph{
+    0% { border-radius: 45% 55% 60% 40% / 65% 32% 70% 60%;}
+    33% { border-radius: 37% 63% 42% 58% / 63% 35% 65% 37%;}
+    66% { border-radius: 70% 30% 35% 65% / 38% 60% 45% 60%;}
+    100% { border-radius: 60% 40% 35% 65% / 40% 60% 45% 55%;}
+}
+@keyframes red-drift {
+    0%  {  left: 10px; top: 60px}
+    50% {  left: 230px; top: 110px;}
+    100% { left: 150px; top: 350px;}
+}
+@keyframes blue-drift {
+    0%  {  left: 450px; top: 320px;}
+    50% {  left: 50px; top: 205px;}
+    100% { left: 130px; top: 140px;}
+}
+@keyframes yellow-drift {
+    0%  {  left: 150px; top: 300px;}
+    50% {  left: 37px; top: 400px;}
+    100% { left: 220px; top: 230px;}
+}
+@keyframes green-drift {
+    0%  {  left: 30px; top: 50px;}
+    50% {  left: 110px; top: 290px;}
+    100% { left: 300px; top: 67px;}
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url(../fonts/Newsreader[opsz,wght].ttf);
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Spartan";
+    src: url(../fonts/LeagueSpartanVariable.ttf);
+    font-style: normal;
+    font-weight: 100 900;
+}
+
+.P {
+    font-family: "Newsreader", Serif;
+    wght: 500;
+    font-size: 45px;
+    top: 23px;
+    left: 23px;
+    mix-blend-mode: screen;
+}
+.G{
+    font-family: Spartan, sans-serif;
+    font-size: 20px;
+    font-weight: 200;
+    top: 30px;
+    position: relative;
+    left: 28px;
+    mix-blend-mode: screen;
+}
+.C{
+    font-family: Spartan, sans-serif;
+    font-size: 20px;
+    font-weight: 200;
+    top:30px;
+    left: 28px;
+    position: relative;
+    mix-blend-mode: screen;
+}
+.author{
+    font-family: Spartan, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    top:55px;
+    left: 320px;
+    position: relative;
+    mix-blend-mode: screen;
+
+}
+.rectangle-content {
+    filter: blur(10px);
+    transition: filter 300ms ease;
+}
+.rectangle.is-revealed .rectangle-content {
+    filter: blur(0);
+}
+.rectangle-toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
